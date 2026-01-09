@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>^^南黎亲启^^</title>
+  <style>
+    /* 全局基础样式 - 100%屏幕占比 + 重置样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "微软雅黑", "宋体", sans-serif;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* 避免滚动条 */
+    }
+
+    /* 1. 启动页样式 - 自适应 + 色彩优化 */
+    .start-page {
+      position: absolute;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 3;
+      background: linear-gradient(120deg, #fff 0%, #fcf5f8 100%);
+      padding: 20px;
+    }
+    /* Font Awesome字体图标信封 */
+    .envelope-icon {
+      font-size: clamp(60px, 15vw, 80px); /* 自适应大小 */
+      color: #d65a8f; /* 主题玫瑰色 */
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(214, 90, 143, 0.1);
+    }
+    .start-page h1 {
+      font-size: clamp(20px, 5vw, 26px);
+      color: #ec7241; /* 温柔玫瑰色标题 */
+      margin-bottom: 10px;
+      text-shadow: 0 1px 2px rgba(214, 90, 143, 0.1);
+    }
+    .start-page p {
+      font-size: clamp(14px, 3vw, 16px);
+      color: #927c92; /* 暖灰色副标题 */
+      margin-bottom: 10px;
+    }
+    .start-btn {
+      width: clamp(180px, 40vw, 200px);
+      height: clamp(45px, 10vw, 50px);
+      background: linear-gradient(90deg, #b8f0e2, #f8dfee);
+      border: none;
+      border-radius: 25px;
+      font-size: clamp(16px, 4vw, 18px);
+      color: #6a5a65;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(214, 90, 143, 0.1);
+      transition: transform 0.2s;
+    }
+    .start-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(214, 90, 143, 0.15);
+    }
+
+    /* 2. 书信页面 - 100%屏幕占比 + 可爱图标装饰 */
+    .letter-page {
+      position: absolute;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      display: none;
+      background: linear-gradient(120deg, #f9f7f5 0%, #fcf5f8 100%);
+      overflow-y: auto;
+      padding: clamp(20px, 5vw, 40px);
+      position: relative;
+      overflow: hidden auto; /* 隐藏图标溢出 */
+    }
+
+    /* 可爱图标装饰 - Font Awesome字体图标（稳定显示） */
+    .cute-icon {
+      position: fixed;
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      color: #d65a8f; /* 主题玫瑰色 */
+      opacity: 0.15; /* 清淡可见，不抢主体 */
+      pointer-events: none; /* 不影响交互 */
+      z-index: 1; /* 低于信纸 */
+      animation: float 20s linear infinite; /* 缓慢漂浮动画 */
+    }
+    /* 修复图标显示：用::before定义图标内容 */
+    .icon-cherry::before { content: "\f819"; }
+    .icon-flower::before { content: "\f490"; }
+    .icon-heart::before { content: "\f004"; }
+    .icon-butterfly::before { content: "\f527"; }
+    .icon-star::before { content: "\f005"; }
+    .icon-moon::before { content: "\f186"; }
+
+    /* 樱花图标 - 左上角 */
+    .icon-cherry {
+      font-size: clamp(25px, 5vw, 40px);
+      top: 8%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+    /* 小花图标 - 右上角 */
+    .icon-flower {
+      font-size: clamp(20px, 4vw, 35px);
+      top: 12%;
+      right: 8%;
+      animation-delay: 5s;
+    }
+    /* 爱心图标 - 左侧中间 */
+    .icon-heart {
+      font-size: clamp(18px, 3.5vw, 30px);
+      top: 45%;
+      left: 6%;
+      animation-delay: 10s;
+    }
+    /* 蝴蝶图标 - 右侧中间 */
+    .icon-butterfly {
+      font-size: clamp(22px, 4.5vw, 38px);
+      top: 50%;
+      right: 5%;
+      animation-delay: 15s;
+    }
+    /* 星星图标 - 左下角 */
+    .icon-star {
+      font-size: clamp(20px, 4vw, 32px);
+      bottom: 15%;
+      left: 8%;
+      animation-delay: 8s;
+    }
+    /* 月亮图标 - 右下角 */
+    .icon-moon {
+      font-size: clamp(24px, 5vw, 42px);
+      bottom: 10%;
+      right: 10%;
+      animation-delay: 12s;
+    }
+
+    /* 图标漂浮动画 - 缓慢移动+旋转，自然可爱 */
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(15px, -10px) rotate(45deg); }
+      50% { transform: translate(5px, 15px) rotate(90deg); }
+      75% { transform: translate(-10px, 5px) rotate(135deg); }
+      100% { transform: translate(0, 0) rotate(180deg); }
+    }
+
+    /* 书信容器 - 核心修复：横线精准贴合文字 */
+    .letter-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: clamp(30px, 6vw, 40px) clamp(20px, 4vw, 30px);
+      /* 关键修复1：行高用em单位，和字体大小强绑定，缩放时同步 */
+      font-size: clamp(14px, 3vw, 16px);
+      line-height: 2em; /* 行高固定为字体大小的2倍，缩放时比例不变 */
+      /* 关键修复2：背景横线高度和行高完全一致，确保每一行文字下都有横线 */
+      background-image: linear-gradient(transparent calc(100% - 1px), #e0c8d3 1px);
+      background-size: 100% 2em; /* 背景高度 = 行高，精准对齐 */
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(214, 90, 143, 0.05);
+      color: #4a4a4a;
+      white-space: pre-line;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 2; /* 信纸在图标之上 */
+      /* 关键修复3：确保背景从顶部开始渲染，无偏移 */
+      background-position: 0 0;
+    }
+
+    /* 书信标题 - 色彩优化 */
+    .letter-title {
+      text-align: center;
+      font-size: clamp(16px, 3.5vw, 18px);
+      font-weight: 600;
+      margin-bottom: 1em; /* 用em单位，和字体大小同步 */
+      display: block;
+      color: #d65a8f;
+      text-shadow: 0 1px 2px rgba(214, 90, 143, 0.1);
+    }
+
+    /* 关键词高亮 */
+    .char.highlight {
+      color: #e70a28;
+      font-weight: 500;
+    }
+
+    /* 书信落款 */
+    .letter-signature {
+      text-align: right;
+      margin-top: 2em; /* 用em单位，适配行高 */
+      font-size: inherit; /* 继承容器字体大小，缩放同步 */
+      display: block;
+      color: #d4005c;
+      font-weight: 500;
+    }
+
+    /* 逐字浮现动画 */
+    .char {
+      opacity: 0;
+      animation: fadeIn 0.3s ease forwards;
+      display: inline;
+      /* 确保字符行高和容器一致，避免错位 */
+      line-height: inherit;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 移动端适配 - 简化图标，避免拥挤 */
+    @media (max-width: 768px) {
+      .letter-page {
+        padding: 15px;
+      }
+      .letter-container {
+        padding: 20px 15px;
+        /* 移动端行高比例不变，仅调整字体大小 */
+        font-size: 14px;
+        line-height: 2em;
+        background-size: 100% 2em;
+      }
+      /* 移动端只保留3个核心图标 */
+      .icon-butterfly, .icon-star, .icon-moon {
+        display: none;
+      }
+      /* 移动端图标尺寸更小 */
+      .icon-cherry { font-size: 25px; }
+      .icon-flower { font-size: 20px; }
+      .icon-heart { font-size: 18px; }
+    }
+  </style>
+  <!-- 引入Font Awesome字体图标库（稳定CDN，必加！） -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- 背景音乐 -->
+  <audio id="bgMusic" loop>
+    <source src="bg-music.mp3" type="audio/mpeg">
+    您的浏览器不支持音频播放
+  </audio>
+
+  <!-- 1. 启动页 -->
+  <div class="start-page" id="startPage">
+    <i class="fa-solid fa-envelope envelope-icon"></i>
+    <h1>亲爱的南黎</h1>
+    <p>这里有一封玖琰给南黎的亲笔信</p>
+    <p style="font-size: 15px;color: #9ad1eb;font-style: italic;">蓬山此去无多路 青鸟殷勤为探看</p>
+    <button class="start-btn" id="startBtn">开始阅读 ✨</button>
+  </div>
+
+  <!-- 2. 书信展示页（添加可爱图标装饰） -->
+  <div class="letter-page" id="letterPage">
+    <!-- 可爱字体图标（稳定显示） -->
+    <i class="cute-icon icon-cherry"></i>
+    <i class="cute-icon icon-flower"></i>
+    <i class="cute-icon icon-heart"></i>
+    <i class="cute-icon icon-butterfly"></i>
+    <i class="cute-icon icon-star"></i>
+    <i class="cute-icon icon-moon"></i>
+
+    <!-- 书信容器 -->
+    <div class="letter-container" id="letterContainer">
+      <!-- 文字由JS动态生成 -->
+    </div>
+  </div>
+
+  <script>
+    // 页面元素获取
+    const startPage = document.getElementById('startPage');
+    const startBtn = document.getElementById('startBtn');
+    const letterPage = document.getElementById('letterPage');
+    const letterContainer = document.getElementById('letterContainer');
+    const bgMusic = document.getElementById('bgMusic');
+
+    // 完整书信内容
+    const letterContent = `致南黎：
+南黎，见字如晤。
+ 
+此刻我正坐在林中小屋的窗下给你写信，烛火摇晃，四周能听见山谷中那悠然的青鸟鸣叫，像极了当年林中你眼里的光。那时我刚从修士刀下救下你，你缩在小屋角落，怯生生问我叫什么，我却不敢告诉你真名——怕我这“不祥双生”的身份，玷污了你的纯粹。我每日打山禽给你吃，你总说好吃，后来才知那烤鱼焦糊难咽，你不过是心疼我翻山越岭的辛苦。你曾趴在我肩头说，等四界平等，便与我相守，这话我记了两世。
+ 
+我这一生，都在追着你的影子跑，也在明赫的阴影里活。出生时被父皇弃于棺木，是师父用命换我苟活；林中与你相知，却迟了一日，便眼睁睁看你被明赫的九百里锦红带走。四界之战，我换上他的衣袍守土，却被你错认，那把匕首刺入胸膛时，我竟还想着要推开你，护你周全。直到你剜去我双眼，我才懂，原来这张与明赫相似的脸，是我一生都甩不掉的枷锁。
+ 
+潜伏在你身边的日子，是我最煎熬也最贪恋的时光。我骗你、瞒你，却在日复一日的相处中，把假戏唱成了真心。你斜倚榻上问我是否忠于你时，我攥紧衣袍，指甲嵌进肉里——我多想告诉你，我从未为戚梧效力，我只为你。可我不敢，我怕你知道真相后，连这“替身”的身份都不愿给我。水牢里的盐水鞭、胯下之辱、舔靴之耻，我都忍了，只因想着你或许会来看看我，哪怕是骂我一句也好。
+ 
+戚梧将日神之力传给我时，我曾想过报复。我恨你不信我，恨你为予昊弃我，恨这世间所有不公。可当我强娶你那日，看到你凤冠霞帔下的泪水，我才懂，我要的从来不是你的臣服，而是你眼里真真切切有我。后来我将灵力传给予兮，不是想做什么救世英雄，只是想为你扫清前路的阴霾——你说过想让族人平安，我便替你做到。
+ 
+夏姬的长枪穿透胸膛时，我竟觉得解脱。终于，我不用再做谁的替身，不用再在爱恨间拉扯。我听到你唱那首歌谣，听到你说“青鸟叫响山谷，是在等你回家”，南黎，我一直都懂，只是我等这一句话，等了五百年。
+ 
+我从不怪你。不怪你错认我，不怪你伤我，只怪我们缘分太浅，总在错过。我一生所求，不过是你一句真心，如今得偿所愿，死而无憾。
+ 
+玄璃的天会晴，你的族人会平安，予兮会护好这天下。而我，会化作林间的风、谷中的青鸟，每次你听到鸟鸣，便知是我在说：南黎，我爱过你，从始至终，只你一人。
+ 
+若有来生，愿我们不再有替身纠葛，不再有血海深仇。只做林中相遇的少年少女，你等我打渔归来，我为你烤最香的鱼，直到青丝成雪，永不分离。
+
+谓我不愧君，青鸟明丹心
+ 
+玖琰绝笔
+九月初三
+
+`;
+
+    // 逐字书写特效函数
+    function writeLetter(content, container, speed = 50) {
+      container.innerHTML = '';
+      const chars = content.split('');
+      let index = 0;
+
+      const writeInterval = setInterval(() => {
+        if (index >= chars.length) {
+          clearInterval(writeInterval);
+          return;
+        }
+
+        const char = chars[index];
+        const charElement = document.createElement('span');
+        
+        if (char === '\n') {
+          charElement.innerHTML = '<br>';
+        } else {
+          charElement.textContent = char;
+          charElement.className = 'char';
+          // 关键词高亮：宁宁、阿珩
+          if (index > 0) {
+            const prevChar = chars[index-1];
+            if ((prevChar === '南' && char === '黎') || (chars[index+1] === '黎' && char === '南')) {
+              charElement.classList.add('highlight');
+            }
+            if ((prevChar === '玖' && char === '琰') || (chars[index+1] === '琰' && char === '玖')) {
+              charElement.classList.add('highlight');
+            }
+          }
+          charElement.style.animationDelay = `${index * (speed / 1000)}s`;
+        }
+
+        container.appendChild(charElement);
+        index++;
+        container.scrollTop = container.scrollHeight;
+      }, speed);
+    }
+
+    // 启动页 → 书信页
+    startBtn.addEventListener('click', () => {
+      startPage.style.display = 'none';
+      letterPage.style.display = 'block';
+      
+      // 播放背景音乐
+      bgMusic.play().catch(() => {
+        letterPage.addEventListener('click', () => bgMusic.play(), { once: true });
+      });
+
+      // 启动逐字书写
+      writeLetter(letterContent, letterContainer, 50);
+    });
+
+    // Esc键返回启动页
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        letterPage.style.display = 'none';
+        startPage.style.display = 'flex';
+        bgMusic.pause();
+      }
+    });
+
+    // 适配窗口大小变化
+    window.addEventListener('resize', () => {
+      letterPage.style.width = `${window.innerWidth}px`;
+      letterPage.style.height = `${window.innerHeight}px`;
+      startPage.style.width = `${window.innerWidth}px`;
+      startPage.style.height = `${window.innerHeight}px`;
+    });
+  </script>
+</body>
+</html>
