@@ -10,7 +10,8 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: "微软雅黑", "宋体", sans-serif;
+      /* 替换为古风字体，贴合婚书质感 */
+      font-family: "楷体", "微软雅黑", "宋体", sans-serif;
     }
     html, body {
       width: 100%;
@@ -18,7 +19,7 @@
       overflow: hidden; /* 避免滚动条 */
     }
 
-    /* 1. 启动页样式 - 自适应 + 色彩优化 */
+    /* 1. 启动页样式 - 自适应 + 婚书色调优化（朱红/米黄） */
     .start-page {
       position: absolute;
       width: 100vw;
@@ -31,45 +32,165 @@
       justify-content: center;
       text-align: center;
       z-index: 3;
-      background: linear-gradient(120deg, #fff 0%, #fcf5f8 100%);
+      /* 婚书经典浅米黄背景，替代原有纯白 */
+      background: linear-gradient(120deg, #fdf6e3 0%, #fcf0e6 100%);
       padding: 20px;
     }
     /* Font Awesome字体图标信封 */
     .envelope-icon {
       font-size: clamp(60px, 15vw, 80px); /* 自适应大小 */
-      color: #d65a8f; /* 主题玫瑰色 */
+      /* 婚书朱红色调 */
+      color: #c43235;
       margin-bottom: 20px;
-      text-shadow: 0 2px 4px rgba(214, 90, 143, 0.1);
+      text-shadow: 0 2px 4px rgba(196, 50, 53, 0.1);
     }
     .start-page h1 {
       font-size: clamp(20px, 5vw, 26px);
-      color: #ec7241; /* 温柔玫瑰色标题 */
+      color: #a82424;
       margin-bottom: 10px;
-      text-shadow: 0 1px 2px rgba(214, 90, 143, 0.1);
+      text-shadow: 0 1px 2px rgba(196, 50, 53, 0.1);
     }
     .start-page p {
       font-size: clamp(14px, 3vw, 16px);
-      color: #927c92; /* 暖灰色副标题 */
+      color: #8c5a44;
       margin-bottom: 10px;
     }
     .start-btn {
       width: clamp(180px, 40vw, 200px);
       height: clamp(45px, 10vw, 50px);
-      background: linear-gradient(90deg, #b8f0e2, #f8dfee);
+      /* 朱红渐变，贴合婚书风格 */
+      background: linear-gradient(90deg, #e8b4b8, #c43235);
       border: none;
       border-radius: 25px;
       font-size: clamp(16px, 4vw, 18px);
-      color: #6a5a65;
+      color: #fff;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(214, 90, 143, 0.1);
+      box-shadow: 0 4px 12px rgba(196, 50, 53, 0.1);
       transition: transform 0.2s;
     }
     .start-btn:hover {
       transform: scale(1.05);
-      box-shadow: 0 6px 16px rgba(214, 90, 143, 0.15);
+      box-shadow: 0 6px 16px rgba(196, 50, 53, 0.15);
     }
 
-    /* 2. 书信页面 - 100%屏幕占比 + 可爱图标装饰 */
+    /* 2. 验证页样式 - 婚书古风雅致风格 */
+    .verify-page {
+      position: absolute;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      display: none; /* 默认隐藏 */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 4; /* 层级高于启动页，低于书信页交互 */
+      /* 婚书宣纸浅米黄背景 */
+      background: linear-gradient(160deg, #fbf3e4 0%, #fdf6e3 100%);
+      padding: 20px;
+    }
+    /* 验证页鸿雁图标（替代青鸟，更贴合婚书/书信） */
+    .verify-bird-icon {
+      font-size: clamp(50px, 12vw, 70px);
+      /* 婚书暗红调 */
+      color: #db3f3f;
+      margin-bottom: 25px;
+      text-shadow: 0 2px 8px rgba(168, 36, 36, 0.15);
+      animation: birdFloat 8s ease-in-out infinite;
+    }
+    /* 青鸟（鸿雁）缓慢漂浮动画 */
+    @keyframes birdFloat {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    /* 核心修改：婚书风格填空横线 - 优化样式+交互反馈 */
+    .verify-blank-input {
+      display: inline-block;
+      width: 45px; /* 加宽，适配古风字体 */
+      height: 35px; /* 加高，提升填字质感 */
+      border: none; /* 去掉默认输入框边框 */
+      /* 婚书朱红粗横线，更有毛笔填字感 */
+      border-bottom: 2px solid #c43235;
+      margin: 0 8px; /* 加大字间距，更显庄重 */
+      vertical-align: middle; /* 与文字垂直居中对齐 */
+      background: transparent; /* 透明背景，贴合宣纸风格 */
+      text-align: center; /* 输入文字居中显示 */
+      font-size: clamp(18px, 4vw, 20px); /* 放大字体，贴合婚书 */
+      color: #a82424; /* 暗红文字，贴合婚书色调 */
+      outline: none; /* 去掉聚焦时默认轮廓 */
+      caret-color: #c43235; /* 光标颜色贴合婚书朱红 */
+      /* 古风字体，强化婚书感 */
+      font-family: "楷体", "华文楷体", serif;
+    }
+    /* 输入框聚焦时横线高亮，加粗提升交互反馈 */
+    .verify-blank-input:focus {
+      border-bottom-color: #e85454;
+      border-bottom-width: 3px;
+      /* 轻微放大，强化聚焦感 */
+      transform: scale(1.05);
+      transition: all 0.2s ease;
+    }
+    /* 输入完成后样式（有内容时） */
+    .verify-blank-input:not(:placeholder-shown) {
+      border-bottom-color: #8c2222;
+      font-weight: 600;
+    }
+    /* 隐藏输入框默认的自动填充样式 */
+    .verify-blank-input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 30px #fdf6e3 inset;
+      -webkit-text-fill-color: #a82424;
+    }
+    /* 验证页文案 */
+    .verify-page h2 {
+      font-size: clamp(18px, 4vw, 24px);
+      color: #8c2222; /* 暗红，保证可读性且贴合婚书 */
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-family: "楷体", "华文楷体", serif;
+    }
+    .verify-page p {
+      font-size: clamp(14px, 3vw, 16px);
+      color: #8c5a44; /* 浅棕红，淡雅不刺眼 */
+      margin-bottom: 30px;
+      line-height: 1.8em;
+      font-family: "楷体", "华文楷体", serif;
+    }
+    /* 验证按钮（婚书朱红渐变） */
+    .verify-btn {
+      width: clamp(180px, 40vw, 220px);
+      height: clamp(45px, 10vw, 50px);
+      /* 婚书朱红渐变，强化氛围感 */
+      background: linear-gradient(90deg, #e85454, #c43235);
+      border: none;
+      border-radius: 25px;
+      font-size: clamp(16px, 4vw, 18px);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(196, 50, 53, 0.12);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 10px;
+      font-family: "楷体", "华文楷体", serif;
+    }
+    .verify-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(196, 50, 53, 0.18);
+    }
+    /* 验证错误提示 */
+    .verify-tip {
+      font-size: clamp(12px, 2.5vw, 14px);
+      color: #e85454;
+      margin-top: 15px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-family: "楷体", "华文楷体", serif;
+    }
+    .verify-tip.show {
+      opacity: 1;
+    }
+
+    /* 3. 书信页面 - 婚书宣纸风格 + 古风文字效果 */
     .letter-page {
       position: absolute;
       width: 100vw;
@@ -77,55 +198,57 @@
       top: 0;
       left: 0;
       display: none;
-      background: linear-gradient(120deg, #f9f7f5 0%, #fcf5f8 100%);
+      /* 婚书深一点的米黄宣纸背景 */
+      background: linear-gradient(120deg, #faf0d9 0%, #fdf6e3 100%);
       overflow-y: auto;
       padding: clamp(20px, 5vw, 40px);
       position: relative;
       overflow: hidden auto; /* 隐藏图标溢出 */
     }
 
-    /* 可爱图标装饰 - Font Awesome字体图标（稳定显示） */
+    /* 婚书风格图标装饰（替换原有可爱图标，更贴合古风） */
     .cute-icon {
       position: fixed;
       font-family: "Font Awesome 6 Free";
       font-weight: 900;
-      color: #d65a8f; /* 主题玫瑰色 */
-      opacity: 0.15; /* 清淡可见，不抢主体 */
+      /* 婚书暗红，降低透明度 */
+      color: #c43235;
+      opacity: 0.1; /* 更清淡，不抢主体 */
       pointer-events: none; /* 不影响交互 */
       z-index: 1; /* 低于信纸 */
       animation: float 20s linear infinite; /* 缓慢漂浮动画 */
     }
-    /* 修复图标显示：用::before定义图标内容 */
-    .icon-cherry::before { content: "\f819"; }
-    .icon-flower::before { content: "\f490"; }
+    /* 古风图标替换：毛笔、卷轴、喜字、印章 */
+    .icon-pen::before { content: "\f304"; }
+    .icon-scroll::before { content: "\f70c"; }
+    .icon-seal::before { content: "\f5bc"; }
     .icon-heart::before { content: "\f004"; }
-    .icon-butterfly::before { content: "\f527"; }
     .icon-star::before { content: "\f005"; }
     .icon-moon::before { content: "\f186"; }
 
-    /* 樱花图标 - 左上角 */
-    .icon-cherry {
+    /* 毛笔图标 - 左上角 */
+    .icon-pen {
       font-size: clamp(25px, 5vw, 40px);
       top: 8%;
       left: 5%;
       animation-delay: 0s;
     }
-    /* 小花图标 - 右上角 */
-    .icon-flower {
+    /* 卷轴图标 - 右上角 */
+    .icon-scroll {
       font-size: clamp(20px, 4vw, 35px);
       top: 12%;
       right: 8%;
       animation-delay: 5s;
     }
-    /* 爱心图标 - 左侧中间 */
-    .icon-heart {
+    /* 印章图标 - 左侧中间 */
+    .icon-seal {
       font-size: clamp(18px, 3.5vw, 30px);
       top: 45%;
       left: 6%;
       animation-delay: 10s;
     }
-    /* 蝴蝶图标 - 右侧中间 */
-    .icon-butterfly {
+    /* 爱心图标 - 右侧中间 */
+    .icon-heart {
       font-size: clamp(22px, 4.5vw, 38px);
       top: 50%;
       right: 5%;
@@ -146,98 +269,111 @@
       animation-delay: 12s;
     }
 
-    /* 图标漂浮动画 - 缓慢移动+旋转，自然可爱 */
+    /* 图标漂浮动画 - 更缓慢庄重，贴合婚书氛围 */
     @keyframes float {
       0% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(15px, -10px) rotate(45deg); }
-      50% { transform: translate(5px, 15px) rotate(90deg); }
-      75% { transform: translate(-10px, 5px) rotate(135deg); }
-      100% { transform: translate(0, 0) rotate(180deg); }
+      25% { transform: translate(10px, -8px) rotate(30deg); }
+      50% { transform: translate(5px, 10px) rotate(60deg); }
+      75% { transform: translate(-8px, 5px) rotate(90deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
     }
 
-    /* 书信容器 - 核心修复：横线精准贴合文字 */
+    /* 书信容器 - 婚书宣纸样式 + 精准横线 */
     .letter-container {
       max-width: 800px;
       margin: 0 auto;
       padding: clamp(30px, 6vw, 40px) clamp(20px, 4vw, 30px);
-      /* 关键修复1：行高用em单位，和字体大小强绑定，缩放时同步 */
-      font-size: clamp(14px, 3vw, 16px);
-      line-height: 2em; /* 行高固定为字体大小的2倍，缩放时比例不变 */
-      /* 关键修复2：背景横线高度和行高完全一致，确保每一行文字下都有横线 */
-      background-image: linear-gradient(transparent calc(100% - 1px), #e0c8d3 1px);
-      background-size: 100% 2em; /* 背景高度 = 行高，精准对齐 */
-      background-color: #fff;
+      /* 婚书古风字体 + 字号调整 */
+      font-size: clamp(14px, 3vw, 17px);
+      line-height: 2.2em; /* 加大行高，更显疏朗庄重 */
+      /* 婚书朱红细横线，贴合宣纸格线 */
+      background-image: linear-gradient(transparent calc(100% - 1px), #e8b4b8 1px);
+      background-size: 100% 2.2em; /* 背景高度 = 行高，精准对齐 */
+      /* 婚书白色宣纸背景 + 浅红边框 */
+      background-color: #fffbf5;
+      border: 1px solid #e8b4b8;
       border-radius: 8px;
-      box-shadow: 0 4px 16px rgba(214, 90, 143, 0.05);
-      color: #4a4a4a;
+      box-shadow: 0 4px 16px rgba(196, 50, 53, 0.05);
+      color: #4a312c; /* 深棕文字，更贴合毛笔书写 */
       white-space: pre-line;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px; /* 加大字间距，古风更浓 */
       position: relative;
       z-index: 2; /* 信纸在图标之上 */
-      /* 关键修复3：确保背景从顶部开始渲染，无偏移 */
       background-position: 0 0;
+      font-family: "楷体", "华文楷体", serif;
     }
 
-    /* 书信标题 - 色彩优化 */
+    /* 书信标题 - 婚书朱红高亮 */
     .letter-title {
       text-align: center;
-      font-size: clamp(16px, 3.5vw, 18px);
+      font-size: clamp(18px, 4vw, 20px);
       font-weight: 600;
-      margin-bottom: 1em; /* 用em单位，和字体大小同步 */
+      margin-bottom: 1em;
       display: block;
-      color: #d65a8f;
-      text-shadow: 0 1px 2px rgba(214, 90, 143, 0.1);
+      color: #c43235;
+      text-shadow: 0 1px 2px rgba(196, 50, 53, 0.1);
+      font-family: "楷体", "华文楷体", serif;
     }
 
-    /* 关键词高亮 */
+    /* 关键词高亮 - 婚书艳红，更醒目 */
     .char.highlight {
-      color: #e70a28;
-      font-weight: 500;
+      color: #c43235;
+      font-weight: 600;
+      /* 轻微描边，强化毛笔字效果 */
+      text-shadow: 0 0 1px rgba(196, 50, 53, 0.5);
     }
 
-    /* 书信落款 */
+    /* 书信落款 - 婚书暗红，右对齐更庄重 */
     .letter-signature {
       text-align: right;
-      margin-top: 2em; /* 用em单位，适配行高 */
-      font-size: inherit; /* 继承容器字体大小，缩放同步 */
+      margin-top: 2em;
+      font-size: inherit;
       display: block;
-      color: #d4005c;
-      font-weight: 500;
+      color: #a82424;
+      font-weight: 600;
+      font-family: "楷体", "华文楷体", serif;
     }
 
-    /* 逐字浮现动画 */
+    /* 逐字浮现动画 - 优化为毛笔书写感，更缓慢庄重 */
     .char {
       opacity: 0;
       animation: fadeIn 0.3s ease forwards;
       display: inline;
-      /* 确保字符行高和容器一致，避免错位 */
       line-height: inherit;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateX(5px); } /* 横向切入，更像毛笔书写 */
+      to { opacity: 1; transform: translateX(0); }
     }
 
-    /* 移动端适配 - 简化图标，避免拥挤 */
+    /* 移动端适配 - 保持婚书质感，避免拥挤 */
     @media (max-width: 768px) {
       .letter-page {
         padding: 15px;
       }
       .letter-container {
         padding: 20px 15px;
-        /* 移动端行高比例不变，仅调整字体大小 */
-        font-size: 14px;
-        line-height: 2em;
-        background-size: 100% 2em;
+        font-size: 15px;
+        line-height: 2.2em;
+        background-size: 100% 2.2em;
       }
-      /* 移动端只保留3个核心图标 */
-      .icon-butterfly, .icon-star, .icon-moon {
+      /* 移动端只保留3个核心古风图标 */
+      .icon-heart, .icon-star, .icon-moon {
         display: none;
       }
       /* 移动端图标尺寸更小 */
-      .icon-cherry { font-size: 25px; }
-      .icon-flower { font-size: 20px; }
-      .icon-heart { font-size: 18px; }
+      .icon-pen { font-size: 25px; }
+      .icon-scroll { font-size: 20px; }
+      .icon-seal { font-size: 18px; }
+      /* 移动端填空横线适配 */
+      .verify-blank-input {
+        width: 40px;
+        height: 30px;
+        font-size: 18px;
+      }
+      .verify-btn {
+        height: 45px;
+      }
     }
   </style>
   <!-- 引入Font Awesome字体图标库（稳定CDN，必加！） -->
@@ -255,17 +391,30 @@
     <i class="fa-solid fa-envelope envelope-icon"></i>
     <h1>亲爱的南黎</h1>
     <p>这里有一封玖琰给南黎的亲笔信</p>
-    <p style="font-size: 15px;color: #9ad1eb;font-style: italic;">蓬山此去无多路 青鸟殷勤为探看</p>
+    <p style="font-size: 15px;color: #a82424;font-style: italic;">蓬山此去无多路 青鸟殷勤为探看</p>
     <button class="start-btn" id="startBtn">开始阅读 ✨</button>
   </div>
 
-  <!-- 2. 书信展示页（添加可爱图标装饰） -->
+  <!-- 核心修改：婚书风格横线填空 -->
+  <div class="verify-page" id="verifyPage">
+    <i class="fa-solid fa-dove verify-bird-icon"></i>
+    <h2>请输入暗号</h2>
+    <p>当
+      <input type="text" class="verify-blank-input" id="blank1" maxlength="1" autocomplete="off" placeholder=" ">
+      <input type="text" class="verify-blank-input" id="blank2" maxlength="1" autocomplete="off" placeholder=" ">
+      叫响山谷，你就该知道，我在等你回家
+    </p>
+    <button class="verify-btn" id="verifyBtn">进入林中小屋</button>
+    <p class="verify-tip" id="verifyTip">我们的约定，你忘了吗</p>
+  </div>
+
+  <!-- 3. 书信展示页（婚书古风样式） -->
   <div class="letter-page" id="letterPage">
-    <!-- 可爱字体图标（稳定显示） -->
-    <i class="cute-icon icon-cherry"></i>
-    <i class="cute-icon icon-flower"></i>
+    <!-- 古风图标装饰 -->
+    <i class="cute-icon icon-pen"></i>
+    <i class="cute-icon icon-scroll"></i>
+    <i class="cute-icon icon-seal"></i>
     <i class="cute-icon icon-heart"></i>
-    <i class="cute-icon icon-butterfly"></i>
     <i class="cute-icon icon-star"></i>
     <i class="cute-icon icon-moon"></i>
 
@@ -279,6 +428,11 @@
     // 页面元素获取
     const startPage = document.getElementById('startPage');
     const startBtn = document.getElementById('startBtn');
+    const verifyPage = document.getElementById('verifyPage');
+    const blank1 = document.getElementById('blank1'); // 第一个填空
+    const blank2 = document.getElementById('blank2'); // 第二个填空
+    const verifyBtn = document.getElementById('verifyBtn');
+    const verifyTip = document.getElementById('verifyTip');
     const letterPage = document.getElementById('letterPage');
     const letterContainer = document.getElementById('letterContainer');
     const bgMusic = document.getElementById('bgMusic');
@@ -307,11 +461,10 @@
  
 玖琰绝笔
 九月初三
-
 `;
 
-    // 逐字书写特效函数
-    function writeLetter(content, container, speed = 50) {
+    // 逐字书写特效函数 - 优化为婚书毛笔书写节奏（放缓速度）
+    function writeLetter(content, container, speed = 60) { // 速度从50改为60，更庄重
       container.innerHTML = '';
       const chars = content.split('');
       let index = 0;
@@ -330,7 +483,6 @@
         } else {
           charElement.textContent = char;
           charElement.className = 'char';
-          // 关键词高亮：宁宁、阿珩
           if (index > 0) {
             const prevChar = chars[index-1];
             if ((prevChar === '南' && char === '黎') || (chars[index+1] === '黎' && char === '南')) {
@@ -349,25 +501,95 @@
       }, speed);
     }
 
-    // 启动页 → 书信页
+    // 启动页 → 验证页（默认聚焦第一个填空）
     startBtn.addEventListener('click', () => {
       startPage.style.display = 'none';
-      letterPage.style.display = 'block';
-      
-      // 播放背景音乐
-      bgMusic.play().catch(() => {
-        letterPage.addEventListener('click', () => bgMusic.play(), { once: true });
-      });
-
-      // 启动逐字书写
-      writeLetter(letterContent, letterContainer, 50);
+      verifyPage.style.display = 'flex';
+      setTimeout(() => blank1.focus(), 300); // 延迟聚焦，确保页面渲染完成
     });
 
-    // Esc键返回启动页
+    // 核心优化1：填空自动跳转（输入第一个字后聚焦第二个，提升流畅度）
+    blank1.addEventListener('input', (e) => {
+      // 限制仅输入中文汉字，贴合婚书填字场景
+      const reg = /^[\u4e00-\u9fa5]$/;
+      if (e.target.value && !reg.test(e.target.value)) {
+        e.target.value = '';
+        return;
+      }
+      // 输入完成一个字，自动聚焦下一个
+      if (blank1.value.trim().length === 1) {
+        blank2.focus();
+      }
+    });
+
+    // 核心优化2：删除键返回上一个填空（提升交互体验）
+    blank2.addEventListener('keydown', (e) => {
+      // 按下backspace且第二个填空为空时，聚焦第一个填空
+      if (e.key === 'Backspace' && blank2.value.trim().length === 0) {
+        blank1.focus();
+      }
+    });
+
+    // 核心优化3：限制第二个填空仅输入中文汉字
+    blank2.addEventListener('input', (e) => {
+      const reg = /^[\u4e00-\u9fa5]$/;
+      if (e.target.value && !reg.test(e.target.value)) {
+        e.target.value = '';
+        return;
+      }
+    });
+
+    // 验证逻辑（拼接两个填空的值，判断是否为“青鸟”）
+    verifyBtn.addEventListener('click', () => {
+      const inputWord1 = blank1.value.trim();
+      const inputWord2 = blank2.value.trim();
+      const completeWord = inputWord1 + inputWord2; // 拼接两个填空的文字
+      const correctVerifyWord = '青鸟';
+
+      if (completeWord === correctVerifyWord) {
+        // 验证通过：隐藏验证页，显示书信页
+        verifyTip.classList.remove('show');
+        verifyPage.style.display = 'none';
+        letterPage.style.display = 'block';
+
+        // 播放背景音乐
+        bgMusic.play().catch(() => {
+          letterPage.addEventListener('click', () => bgMusic.play(), { once: true });
+        });
+
+        // 启动逐字书写
+        writeLetter(letterContent, letterContainer, 60);
+      } else {
+        // 验证失败：显示提示，清空填空，重置聚焦
+        verifyTip.classList.add('show');
+        blank1.value = '';
+        blank2.value = '';
+        setTimeout(() => blank1.focus(), 300);
+      }
+    });
+
+    // 新增：回车触发验证（在任意填空按回车均可）
+    [blank1, blank2, verifyBtn].forEach(element => {
+      element.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          verifyBtn.click();
+        }
+      });
+    });
+
+    // Esc键返回启动页（重置所有状态）
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         letterPage.style.display = 'none';
+        verifyPage.style.display = 'none';
         startPage.style.display = 'flex';
+
+        // 重置验证页状态
+        verifyTip.classList.remove('show');
+        blank1.value = '';
+        blank2.value = '';
+
+        // 暂停背景音乐
         bgMusic.pause();
       }
     });
@@ -378,6 +600,8 @@
       letterPage.style.height = `${window.innerHeight}px`;
       startPage.style.width = `${window.innerWidth}px`;
       startPage.style.height = `${window.innerHeight}px`;
+      verifyPage.style.width = `${window.innerWidth}px`;
+      verifyPage.style.height = `${window.innerHeight}px`;
     });
   </script>
 </body>
